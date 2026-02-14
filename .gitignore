@@ -1,0 +1,7 @@
+venv/
+models/
+node_modules/
+__pycache__/
+.DS_Store
+*.pyc
+package-lock.json

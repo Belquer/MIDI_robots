@@ -1,0 +1,39 @@
+{
+  "osc": {
+    "host": "127.0.0.1",
+    "port": 7400,
+    "note_address": "/midi_robots/note",
+    "note_on_address": "/midi_robots/note_on",
+    "note_off_address": "/midi_robots/note_off",
+    "cc_address": "/midi_robots/cc",
+    "transport_address": "/midi_robots/transport",
+    "control_port": 7401
+  },
+  "midi": {
+    "input_port": null,
+    "output_port": null,
+    "channel": 0,
+    "virtual_port_name": "MIDI_robots"
+  },
+  "model": {
+    "name": "melody_rnn",
+    "temperature": 1.0,
+    "chromaticism": 0.0,
+    "steps_per_quarter": 4
+  },
+  "mode": {
+    "type": "autonomous",
+    "tempo_bpm": 120,
+    "octave_range": [
+      48,
+      84
+    ],
+    "velocity_range": [
+      60,
+      120
+    ],
+    "rest_probability": 0.15,
+    "scale": "minor",
+    "key": "C"
+  }
+}

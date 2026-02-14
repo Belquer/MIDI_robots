@@ -1,0 +1,9 @@
+{
+  "name": "midi-robots-ml",
+  "version": "1.0.0",
+  "description": "ML inference server for MIDI_robots using Magenta.js",
+  "private": true,
+  "dependencies": {
+    "@magenta/music": "^1.23.1"
+  }
+}
