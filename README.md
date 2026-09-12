@@ -20,6 +20,21 @@ Node.js (ml_server.js)  -  Magenta.js inference
 - **midi_robots.maxpat** -- Max/MSP companion patch. Receives note/transport/beat/energy display via OSC on port 7400. Sends control messages (temperature, tempo, scale, key, chromaticism, range, mode, transport, energy) back to Python on port 7401.
 - **config.json** -- Default settings (120 BPM, C minor, autonomous mode).
 
+## Hardware voice (AMYboard)
+
+[`AMY/`](AMY/) is a standalone synth firmware for the
+[AMYboard](https://amyboard.com) (ESP32-S3 running the AMY engine): a MIDI
+keyboard plugs straight into the board and plays, no computer in the chain.
+Two ways it meets this project:
+
+- **As a sound source** — point `midi_robots.py` at the board's `AMYboard` USB
+  MIDI port and the generator drives real hardware instead of a softsynth.
+- **As an instrument** — flash it, plug a keyboard in, and it is a Juno-6 / DX7
+  with a velocity curve, a CC map, an optional keyboard split and a patch
+  console, with no host at all.
+
+See [`AMY/README.md`](AMY/README.md) for wiring, the CC chart and USB host mode.
+
 ## Modes
 
 - **Autonomous** -- Continuous self-generating music at tempo.
