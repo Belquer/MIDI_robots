@@ -6,9 +6,10 @@
 // The ESP32-S3's USB-OTG peripheral can act as a host, so a USB-only
 // controller (no DIN, no TRS) can plug into the board's USB-C jack instead of
 // a computer. What the *jack* can't do is feed the keyboard 5V or present
-// host-side CC resistors, so a powered USB hub or a 5V-injecting OTG cable
-// sits in between. See ../README.md -> "USB host mode" for the shopping list
-// and the bring-up order.
+// host-side CC resistors, so an OTG adapter with its own power input sits in
+// between. Keep the keyboard on a direct data path: enumerating through a hub
+// depends on CONFIG_USB_HOST_HUBS_SUPPORTED being on in the core's prebuilt
+// config. See ../README.md -> "USB host mode" for the parts and bring-up.
 //
 // The bridge itself is small: ESP32_Host_MIDI enumerates the device and hands
 // us normalized MIDI bytes; we push them into AMY's stream parser, the same

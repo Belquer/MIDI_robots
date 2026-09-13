@@ -39,9 +39,9 @@
 //         b) keep a computer/phone in the chain and send USB MIDI to the
 //            board's own USB port (AMY enumerates as "AMYboard" MIDI device;
 //            this sketch listens on USB and the TRS jack at the same time), or
-//         c) set USB_HOST_MIDI 1 below and put a powered USB hub in front of
-//            the jack — the S3 can run its USB port as a host, the hub does
-//            the powering. See ../README.md -> "USB host mode".
+//         c) set USB_HOST_MIDI 1 below — the S3 can run its USB port as a
+//            host; a ~$8 OTG adapter with a power-in port feeds the keyboard
+//            5V the jack can't. See ../README.md -> "USB host mode".
 //
 //   Audio: LINE OUT (3.5mm stereo) -> amp / powered speakers / interface.
 //   Set the LEVEL DIP switches OFF (up) for line level, ON (down) for 10Vpp
@@ -138,8 +138,9 @@
 #define MIDI_TYPE_B      0
 
 // Run the board's own USB-C port as a MIDI HOST, so a USB-only controller
-// plugs straight in. Needs the "ESP32_Host_MIDI" library and a powered hub or
-// 5V-injecting OTG cable in front of the jack — the port cannot source 5V.
+// plugs straight in. Needs the "ESP32_Host_MIDI" library and an OTG adapter
+// with a power-in port (the jack cannot source 5V). Keep the keyboard on a
+// direct data path — a hub needs USB host hub support compiled into the core.
 // Turning this on gives up USB MIDI *gadget* mode (a port is one or the other)
 // and means holding BOOT + RST to flash. The TRS MIDI IN jack keeps working.
 #define USB_HOST_MIDI    0

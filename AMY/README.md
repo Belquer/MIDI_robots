@@ -81,26 +81,34 @@ uses yet.
 
 The ESP32-S3's USB peripheral supports host mode; "device port" is a role, not
 a wall. What the AMYboard's jack can't do is **source 5V** on VBUS or present
-**host-side CC resistors** — it is wired as a sink. A powered hub solves both
-from outside, with nothing to modify on the board.
+**host-side CC resistors** — it is wired as a sink. An OTG adapter with its own
+power input solves both from outside, with nothing to modify on the board.
 
 ### What to buy
 
-A **powered USB-C hub** (~$12) — one with its own wall wart, not a bus-powered
-dongle. For a bus-powered mini keyboard a **5V-injecting OTG Y-cable** works
-too. Either way something other than the AMYboard has to feed the keyboard.
+A **USB-C OTG adapter with a power-in port** (~$8 — the kind sold for phones:
+C plug, USB-A socket for the device, second C socket for a charger) plus any
+5V phone charger. This is the part to get: the charger supplies VBUS, and the
+keyboard's data lines run **straight** to the board.
+
+A **powered hub** also supplies VBUS, but it puts a hub chip in the data path,
+and hub support in the ESP-IDF USB host stack is a build-time option
+(`CONFIG_USB_HOST_HUBS_SUPPORTED`) that the Arduino core's prebuilt config may
+or may not have on — the MIDI host library itself says "no hub". If a hub is
+what you have, try it; if the keyboard never shows up, that's the hub, not
+your wiring. The Y-adapter has no such question mark.
 
 ### Wiring
 
 ```
-   wall PSU ──► powered hub ──(USB-C upstream)──► AMYboard USB-C
-                     │
-                     └──(downstream port)──► USB MIDI keyboard
+   5V charger ──┐
+                ▼
+   AMYboard USB-C ◄──(C plug) OTG adapter (A socket)──► USB MIDI keyboard
 ```
 
-The hub back-feeds 5V into the AMYboard, which is just ordinary power on a
-device jack, so the board can run off the hub. (With Eurorack +12V also
-connected, the board takes the higher voltage — that's normal.)
+The charger's 5V reaches both the keyboard and the AMYboard — on a device jack
+that's just ordinary power in, so the board can run off it. (With Eurorack
++12V also connected, the board takes the higher voltage; that's normal.)
 
 ### Firmware
 
@@ -108,6 +116,10 @@ connected, the board takes the higher voltage — that's normal.)
 2. In `AMY_synth.ino`, set `#define USB_HOST_MIDI 1`.
 3. Flash. From here on the board won't auto-reset for uploads, so enter the
    bootloader by hand each time: hold **BOOT**, tap **RST**, release **BOOT**.
+
+The library's docs tell you to set *Tools → USB Mode → USB Host*. AMYboard has
+no USB Mode menu — it is hardwired to USB-OTG (TinyUSB) mode, which is the one
+host mode needs, so there is nothing to change.
 
 The bridge is `usb_host_midi.h`: the library enumerates the keyboard and hands
 over normalized MIDI bytes, which go into `amy_process_single_midi_byte()` —
@@ -117,11 +129,11 @@ keeps working alongside it.
 
 ### Bring-up order
 
-1. Hub on its own power, **keyboard plugged into the hub, hub not yet on the
-   board**. The keyboard's own LED/screen should light — that proves the hub
-   is feeding VBUS. If it stays dark, the hub isn't powering downstream ports;
-   swap it or use a Y-cable.
-2. Connect the hub to the AMYboard. Two beeps = firmware up.
+1. Charger into the adapter, **keyboard into the adapter, adapter not yet on
+   the board**. The keyboard's own LED/screen should light — that proves VBUS
+   is reaching it. Dark means the adapter isn't passing power through; swap it
+   before touching anything else.
+2. Connect the adapter to the AMYboard. Two beeps = firmware up.
 3. Watch the console on the debug header (or just the LED) and press a key.
    `MIDI_MONITOR 1` prints the channel of everything arriving.
 4. Silence with a lit keyboard usually means the controller isn't
@@ -136,7 +148,7 @@ keeps working alongside it.
 | TRS MIDI IN | yes | yes |
 | Flashing over USB-C | automatic | manual BOOT + RST |
 | Console | debug header | debug header (unchanged) |
-| Extra hardware | none | powered hub |
+| Extra hardware | none | OTG adapter + 5V charger |
 
 Nothing is lost on the console side, because on AMYboard the Arduino console
 was never on USB-C in the first place — see below.
@@ -275,7 +287,8 @@ the config values are ignored.
 | Crackle or dropouts | Too many voices: drop `MAIN_VOICES`, or `MIDI_MONITOR 0` (printing steals time from the MIDI task). `s` in the console shows the render load. |
 | Notes hang | Send `.` in the console. If it repeats, the keyboard is dropping note-offs — some send them only as note-on velocity 0, which is handled, but check for a stuck sustain pedal (CC64). |
 | No console over USB-C | Expected: the Arduino console is UART0 on the debug header. USB-C carries MIDI and uploads. |
-| Host mode: keyboard dead | The hub isn't feeding VBUS downstream. Test it with the keyboard on hub power alone, before connecting the board. |
+| Host mode: keyboard dead | VBUS isn't reaching it. Test the keyboard on the adapter + charger alone, before connecting the board. |
+| Host mode: keyboard lit, never attaches | A hub in the data path the USB host stack can't enumerate. Go direct with a power-injecting OTG adapter. |
 | Host mode: won't flash | Auto-reset is gone in host mode. Hold BOOT, tap RST, release BOOT, then upload. |
 
 ## Files
