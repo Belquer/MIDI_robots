@@ -9,8 +9,84 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 100.0, 100.0, 768.0, 735.0 ],
+        "rect": [ 304.0, 145.0, 1095.0, 735.0 ],
         "boxes": [
+            {
+                "box": {
+                    "bgcolor": [ 0.125, 0.125, 0.125, 0.0 ],
+                    "fgcolor": [ 0.618934978328545, 0.744701397656435, 0.953750108255376, 0.52 ],
+                    "id": "obj-23",
+                    "maxclass": "rslider",
+                    "min": 36.0,
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 270.0, 15.0, 618.5, 68.0 ],
+                    "size": 88.0
+                }
+            },
+            {
+                "box": {
+                    "hkeycolor": [ 0.9, 0.65, 0.05, 1.0 ],
+                    "id": "obj-22",
+                    "maxclass": "kslider",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [ "int", "int" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 270.0, 23.5, 612.0, 53.0 ],
+                    "range": 88,
+                    "saved_attribute_attributes": {
+                        "hkeycolor": {
+                            "expression": "themecolor.live_control_selection"
+                        }
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-21",
+                    "maxclass": "toggle",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "int" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 575.3333333333333, 175.0, 24.0, 24.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-19",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 593.6666666666666, 210.0, 32.0, 22.0 ],
+                    "text": "gate"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-18",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 0,
+                    "patching_rect": [ 594.6666666666666, 289.0, 35.0, 22.0 ],
+                    "text": "dac~"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-17",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "signal" ],
+                    "patching_rect": [ 593.6666666666666, 239.0, 39.0, 22.0 ],
+                    "text": "click~"
+                }
+            },
             {
                 "box": {
                     "id": "obj-16",
@@ -294,6 +370,8 @@
                 "box": {
                     "id": "obj-tempo-num",
                     "maxclass": "number",
+                    "maximum": 240,
+                    "minimum": 0,
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "bang" ],
@@ -493,21 +571,8 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 500.0, 340.0, 200.0, 20.0 ],
+                    "patching_rect": [ 405.0, 1.5, 200.0, 20.0 ],
                     "text": "--- MIDI Monitor ---"
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-kslider",
-                    "maxclass": "kslider",
-                    "numinlets": 2,
-                    "numoutlets": 2,
-                    "offset": 48,
-                    "outlettype": [ "int", "int" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 500.0, 370.0, 252.0, 53.0 ],
-                    "range": 36
                 }
             },
             {
@@ -581,8 +646,21 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "int" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 680.0, 490.0, 24.0, 24.0 ]
+                    "parameter_enable": 1,
+                    "patching_rect": [ 680.0, 490.0, 24.0, 24.0 ],
+                    "saved_attribute_attributes": {
+                        "valueof": {
+                            "parameter_enum": [ "off", "on" ],
+                            "parameter_initial": [ 1.0 ],
+                            "parameter_initial_enable": 1,
+                            "parameter_longname": "toggle",
+                            "parameter_mmax": 1,
+                            "parameter_modmode": 0,
+                            "parameter_shortname": "toggle",
+                            "parameter_type": 2
+                        }
+                    },
+                    "varname": "toggle"
                 }
             },
             {
@@ -614,7 +692,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 500.0, 575.0, 120.0, 20.0 ],
+                    "patching_rect": [ 421.0, 571.0, 120.0, 20.0 ],
                     "size": 100.0
                 }
             },
@@ -625,7 +703,7 @@
                     "numinlets": 6,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 500.0, 600.0, 130.0, 22.0 ],
+                    "patching_rect": [ 373.0, 670.0, 130.0, 22.0 ],
                     "text": "scale 0 100 0. 1."
                 }
             },
@@ -636,7 +714,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 500.0, 625.0, 200.0, 22.0 ],
+                    "patching_rect": [ 373.0, 698.0, 200.0, 22.0 ],
                     "text": "prepend /midi_robots/ctrl/energy"
                 }
             }
@@ -650,8 +728,52 @@
             },
             {
                 "patchline": {
+                    "destination": [ "obj-18", 1 ],
+                    "order": 0,
+                    "source": [ "obj-17", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-18", 0 ],
+                    "order": 1,
+                    "source": [ "obj-17", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-17", 0 ],
+                    "source": [ "obj-19", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-19", 0 ],
+                    "source": [ "obj-21", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-range-high-num", 0 ],
+                    "source": [ "obj-23", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-range-low-num", 0 ],
+                    "source": [ "obj-23", 0 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "obj-4", 0 ],
                     "source": [ "obj-3", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-19", 1 ],
+                    "source": [ "obj-beat-btn", 0 ]
                 }
             },
             {
@@ -850,14 +972,14 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-kslider", 1 ],
+                    "destination": [ "obj-22", 1 ],
                     "order": 0,
                     "source": [ "obj-unpack-noteon", 1 ]
                 }
             },
             {
                 "patchline": {
-                    "destination": [ "obj-kslider", 0 ],
+                    "destination": [ "obj-22", 0 ],
                     "order": 0,
                     "source": [ "obj-unpack-noteon", 0 ]
                 }
@@ -877,6 +999,18 @@
                 }
             }
         ],
+        "parameters": {
+            "obj-transport-ctrl-toggle": [ "toggle", "toggle", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
+            "inherited_shortname": 1
+        },
         "autosave": 0
     }
 }
